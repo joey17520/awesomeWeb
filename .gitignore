@@ -1,0 +1,13 @@
+.idea/*
+*.iml
+*.ipr
+*.iws
+*.jar
+*.out
+*.class
+*.log
+*.war
+*.war.original
+*.war.deployed
+*.war.exploded
+*.war.tmp
