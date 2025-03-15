@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Title</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../fontawesome/css/all.css">
+    <!-- <script src="https://cdn.jsdelivr.net/npm/vue@2"></script> -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <div class="container" id="app" @mouseover="stopAutoPlay" @mouseout="startAutoPlay">
+        <div class="img-box">
+            <img :src="item.image" alt="" v-for="item in list">
+        </div>
+        <div class="bottom-box" :style="{'--b-color':list[0].bottom_color}">
+            <div class="l-box">
+                <div class="title">{{list[active_index].title}}</div>
+                <ul class="dots">
+                    <li :class="[index==active_index?'pacman':'dot',is_prev?'l':'']" v-for="(item,index) in list" @click="changeBanner(index)">
+                        <!-- 吃豆人 -->
+                        <div v-if="index==active_index"></div>
+                        <div v-if="index==active_index"></div>
+                    </li>
+                </ul>
+            </div>
+            <div class="r-box">
+                <i class="fa fa-angle-left" @click="changeBanner(-1,true)"></i>
+                <i class="fa fa-angle-right" @click="changeBanner(-1,false)"></i>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+<script src="script.js"></script>

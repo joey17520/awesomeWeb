@@ -1,0 +1,62 @@
+/* 设置页面整体样式 */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background: linear-gradient(270deg, #ff7e5f, #feb47b, #ff6a6a, #ffcc70);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite; /* 背景渐变动画 */
+    font-family: 'Courier New', Courier, monospace;
+    color: #fff;
+    overflow: hidden;
+}
+
+/* 背景渐变动画 */
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* 容器样式 */
+.container {
+    text-align: center;
+}
+
+/* 打字效果容器的样式 */
+#typed-text {
+    font-size: 2.5em;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); /* 文字阴影 */
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: 3px solid #fff; /* 光标 */
+    animation: blink-caret 0.75s step-end infinite;
+}
+
+/* 光标闪烁动画 */
+@keyframes blink-caret {
+    from, to { border-color: transparent; }
+    50% { border-color: #fff; }
+}
+
+/* 按钮样式 */
+#replay-btn {
+    margin-top: 20px;
+    padding: 10px 20px;
+    font-size: 1em;
+    font-family: 'Courier New', Courier, monospace;
+    color: #fff;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 2px solid #fff;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+/* 按钮悬停效果 */
+#replay-btn:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+}

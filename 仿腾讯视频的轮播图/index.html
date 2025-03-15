@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Title</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/vue@2"></script>
+</head>
+<body>
+    <div class="container" id="app" :style="'background-color:'+active_color+';'">
+        <div class="banner" :style="'background-image:url('+active_image+');'"></div>
+        <div class="title-box">
+            <div :class="['title',index==active_index?'active':'']" v-for="(item,index) in list" @mouseover="changeBanner(index)">
+                {{item.title}}
+                <span>{{item.sub_title}}</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+<script src="script.js"></script>
