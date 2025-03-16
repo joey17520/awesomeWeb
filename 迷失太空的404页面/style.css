@@ -1,0 +1,150 @@
+/* 导入外部字体库以使用特定的字体 */
+@import url("https://fonts.bunny.net/css?family=abel:400");
+
+body {
+    /* 设置页面字体为"Abel" */
+    font-family: "Abel";
+    /* 最小高度为视窗高度，确保内容区域至少占满整个屏幕 */
+    min-height: 100vh;
+    /* 使用grid布局，使内容在页面中心对齐 */
+    display: grid;
+    place-items: center;
+    /* 设置背景图片 */
+    background-image: url(space.jpg);
+    /* 固定背景图片，不随页面滚动 */
+    background-attachment: fixed;
+    /* 调整背景图片大小，覆盖整个视口 */
+    background-size: cover;
+    /* 设置背景图片位置，居中显示 */
+    background-position: center;
+    /* 禁止文本选择，防止用户选择页面上的文本 */
+    user-select: none;
+    /* 隐藏滚动条，防止页面滚动 */
+    overflow: hidden;
+}
+
+/* 定义一个名为 .wrapper 的 CSS 类，用于创建一个具有特定样式和动画效果的容器 */
+.wrapper {
+    /* 定义变量 --item-size，用于设置项的大小，单位为 rem */
+    --item-size: 8rem;
+    /* 定义变量 --duration，用于设置动画的持续时间，单位为秒 */
+    --duration: 2s;
+    /* 定义变量 --timing-function，用于设置动画的速度曲线 */
+    --timing-function: cubic-bezier(0.66, 0, 0.34, 1);
+
+    /* 设置容器的最大宽度为 100% 或 400px（取较小值） */
+    width: min(100%, 400px);
+    /* 设置容器的位置为相对定位，以便于其他元素相对于它进行定位 */
+    position: relative;
+    /* 隐藏容器内的溢出内容，确保内容不会超出容器的边界 */
+    overflow: hidden;
+    /* 使用网格布局来排列容器内的项，设置三列，每列占据相等的空间 */
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    /* 设置网格项之间的间距为 0.5rem */
+    gap: 0.5rem;
+    /* 设置容器的遮罩图像，从上到下由透明渐变为黑色，再渐变为透明，以实现淡入淡出效果 */
+    mask-image: linear-gradient(
+        to bottom,
+        transparent,
+        black 40% 60%,
+        transparent
+    );
+}
+
+.wrapper > span {
+    /* 定义动画延迟时间，根据自定义属性 --i 计算 */
+    --delay: calc(var(--i) * 100ms);
+    /* 定义距离，用于动画，基于自定义属性 --item-size 计算 */
+    --translate: calc(var(--item-size) * 3);
+    /* 定义模糊量 */
+    --404-blur: 3px;
+    /* 定义404页面颜色主题，使用rgba值以支持透明度 */
+    --404-clr: rgba(255 255 255 / 0.35);
+
+    /* 设置字体大小 */
+    font-size: 16rem;
+    /* 设置字体权重 */
+    font-weight: 300;
+    /* 使用grid布局，内容居中显示 */
+    display: grid;
+    place-content: center;
+
+    /* 应用自定义颜色和模糊效果 */
+    color: var(--404-clr);
+    filter: blur(var(--404-blur));
+
+    /* 定义动画名称 */
+    animation-name: flip-transform, flip-translate;
+    /* 动画持续时间，使用自定义属性 */
+    animation-duration: var(--duration);
+    /* 动画速度曲线，使用自定义属性 */
+    animation-timing-function: var(--timing-function);
+    /* 动画循环播放 */
+    animation-iteration-count: infinite;
+    /* 动画延迟，使用自定义属性 */
+    animation-delay: var(--delay);
+
+    /* 为第一个子元素设置 --i 值为 1 */
+    &:nth-child(1) {
+        --i: 1;
+    }
+    /* 为第二个子元素设置 --i 值为 2 */
+    &:nth-child(2) {
+        --i: 2;
+    }
+    /* 为第三个子元素设置 --i 值为 3 */
+    &:nth-child(3) {
+        --i: 3;
+    }
+}
+
+.wrapper > p {
+    /* 将p元素定位为绝对位置，以便精确控制其布局 */
+    position: absolute;
+    /* 设置p元素的顶部和左侧位置，使其居中 */
+    top: 50%;
+    left: 50%;
+    /* 通过变换原点来精确定位p元素，确保居中 */
+    translate: -50% -50%;
+    /* 自动设置边距，以保持内容的居中对齐 */
+    margin: auto;
+    /* 设置p元素的宽度为100%，以适应父容器 */
+    width: 100%;
+    /* 居中对齐文本，使内容在视觉上居中 */
+    text-align: center;
+    /* 设置字体大小，保持文本的可读性和一致性 */
+    font-size: 1rem;
+    /* 设置文本颜色为白色，以提高对比度和可读性 */
+    color: white;
+    /* 添加文本阴影，增强文本的视觉效果和可读性 */
+    text-shadow: 0 0 2px black;
+    /* 设置混合模式为差值，以实现特殊的颜色效果 */
+    mix-blend-mode: difference;
+}
+
+/* 定义动画 */
+/* 滚动 */
+@keyframes flip-transform {
+    50%,
+    100% {
+        transform: translateY(calc(var(--translate) * -1));
+    }
+}
+
+/* 渐入渐出 */
+@keyframes flip-translate {
+    24.999999% {
+        opacity: 1;
+        translate: 0 0;
+    }
+    25% {
+        opacity: 0;
+        translate: 0 var(--translate);
+    }
+    25.000001%,
+    100% {
+        opacity: 1;
+        translate: 0 var(--translate);
+    }
+}
